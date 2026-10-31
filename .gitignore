@@ -1,0 +1,4 @@
+node_modules/
+test-results/
+assets/participants.json
+/data_santri_*.xlsx

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartu Peserta · Ma'had Tahfizh Al Yusro</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/pdf-lib.min.js"></script>
+  <script defer src="assets/fontkit.umd.min.js"></script>
+  <script defer src="assets/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><img src="assets/logo.png" alt="Ma'had Tahfizh Al Yusro"></a><span class="tag">ADMINISTRASI SELEKSI</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">MA'HAD TAHFIZH AL YUSRO</p><h1>Kartu peserta, siap cetak.</h1><p class="subtitle">Seluruh peserta dalam satu PDF. Rapi, sesuai ukuran, dan siap dibagikan.</p></div><button id="export" disabled><span aria-hidden="true">↓</span> Ekspor PDF A4</button></section>
+    <div id="status" role="status" aria-live="polite">Menyiapkan data dan desain kartu…</div>
+    <section class="import-panel" aria-labelledby="import-heading">
+      <div class="import-copy"><h2 id="import-heading">Pilih data peserta</h2><p>Gunakan Excel (.xlsx atau .xls) dengan kolom <strong>Nama Peserta</strong> dan <strong>Nomor Pendaftaran</strong>. File diproses di browser Anda.</p><p id="data-source">Sumber aktif: data bawaan</p><div id="sheet-picker" hidden><label for="sheet">Lembar Excel</label> <select id="sheet" disabled></select></div></div>
+      <div class="import-actions"><button id="choose-file" disabled>Pilih file Excel</button><input id="excel-file" type="file" accept=".xlsx,.xls" hidden><button id="template" class="text-button" disabled>Unduh template Excel</button></div>
+    </section>
+    <section class="workspace">
+      <div class="preview-panel"><div class="section-heading"><h2>Pratinjau kartu</h2><span>115,6 × 54 mm · termasuk kupon</span></div><div class="card-stage"><canvas id="preview" width="2312" height="1080" aria-label="Pratinjau kartu peserta"></canvas></div><div class="preview-footer"><span id="current">—</span><div class="pager"><button id="prev" aria-label="Peserta sebelumnya" disabled>←</button><button id="next" aria-label="Peserta berikutnya" disabled>→</button></div></div></div>
+      <aside><p class="eyebrow">PENGATURAN CETAK</p><h2>Satu klik. Semua peserta.</h2><div class="stats"><div><strong id="count">—</strong><span>peserta</span></div><div><strong id="pages">—</strong><span>halaman A4</span></div></div><dl><div><dt>Kertas</dt><dd>A4 · Landscape</dd></div><div><dt>Susunan</dt><dd>2 kolom × 3 baris</dd></div><div><dt>Kartu utama</dt><dd>85,6 × 54 mm</dd></div><div><dt>Kupon lepas</dt><dd>30 × 54 mm</dd></div><div><dt>Ukuran utuh</dt><dd>115,6 × 54 mm</dd></div><div><dt>Nomor antrean</dt><dd>Diisi panitia</dd></div></dl><label class="check"><input id="crop" type="checkbox" checked> Tanda potong tepi luar</label><div class="print-note"><strong>Cetak pada skala 100%</strong><p>Pilih “Actual size / Ukuran sebenarnya”. Gunting garis putus-putus untuk melepas kupon antrean; kartu utama tetap berukuran standar.</p></div></aside>
+    </section>
+    <section class="participants"><div class="section-heading"><div><h2>Daftar peserta</h2><p>Pilih nama untuk melihat kartunya. Ekspor selalu mencakup seluruh peserta.</p></div><input type="search" id="search" placeholder="Cari nama atau nomor pendaftaran…" aria-label="Cari peserta"></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama peserta</th><th>Nomor pendaftaran</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>Tidak ada peserta yang cocok.</p></section>
+    <footer>Ma'had Tahfizh Al Yusro <span>·</span> Kartu Tes Seleksi</footer>
+  </main>
+</body></html>

@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "\.(xlsx|md|py|json)$">
+  Require all denied
+</FilesMatch>
+<Files "participants.json">
+  Require all granted
+</Files>
